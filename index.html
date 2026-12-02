@@ -1,0 +1,390 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shina's Mountain Resort</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="loginPage" class="login-screen">
+    <div class="login-card">
+        <div class="login-logo"></div>
+                    <div class="logo">
+    <img src="logo.png" alt="Resort Logo">
+                    </div>
+        <h1>Shina's Mountain Resort</h1>
+        <p>Nature • Relaxation • Comfort</p>
+        <h3>Administrator Login</h3>
+
+        <form id="loginForm">
+            <label>Username</label>
+            <input id="username" type="text" placeholder="Enter username" required>
+
+            <label>Password</label>
+            <input id="password" type="password" placeholder="Enter password" required>
+
+            <button type="submit" class="main-btn">Login</button>
+            <p id="loginError" class="error"></p>
+        </form>
+    </div>
+</div>
+
+<!-- WEBSITE -->
+<div id="website" class="hidden">
+
+<header class="topbar">
+    <div class="brand">🌿 Shina's Mountain Resort</div>
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+    <button class="logout-btn" onclick="logout()">Logout</button>
+</header>
+
+<div class="layout">
+
+<!-- SIDEBAR -->
+<aside id="sidebar">
+    <div class="admin-info">
+        <div class="admin-circle">S</div>
+        <h3>Shina N. Sican</h3>
+        <small>Owner</small>
+    </div>
+
+    <nav>
+        <a href="#" onclick="showPage('dashboard')">📊 Dashboard</a>
+        <a href="#" onclick="showPage('home')">🏡 Home</a>
+        <a href="#" onclick="showPage('about')">🌳 About Resort</a>
+        <a href="#" onclick="showPage('rooms')">🛏️ Rooms</a>
+        <a href="#" onclick="showPage('reservation')">📝 Room Reservation</a>
+        <a href="#" onclick="showPage('records')">📋 Guest Records</a>
+        <a href="#" onclick="showPage('trash')">🗑️ Deleted Records</a>
+        <a href="#" onclick="showPage('owner')">👤 Owner Information</a>
+        <a href="#" onclick="showPage('inquiry')">✉️ Send Inquiry</a>
+        <a href="#" onclick="showPage('contact')">📞 Contact</a>
+    </nav>
+</aside>
+
+<!-- MAIN CONTENT -->
+<main class="content">
+
+<!-- DASHBOARD -->
+<section id="dashboard" class="page">
+    <h1>Dashboard</h1>
+    <p class="subtitle">Welcome to Shina's Mountain Resort!</p>
+
+    <div class="stats">
+        <div class="stat-card">
+            <span>📋</span>
+            <h2 id="totalReservations">0</h2>
+            <p>Total Reservations</p>
+        </div>
+
+        <div class="stat-card">
+            <span>🏨</span>
+            <h2 id="checkedIn">0</h2>
+            <p>Checked In</p>
+        </div>
+
+        <div class="stat-card">
+            <span>🚪</span>
+            <h2 id="checkedOut">0</h2>
+            <p>Checked Out</p>
+        </div>
+
+        <div class="stat-card">
+            <span>⏳</span>
+            <h2 id="pending">0</h2>
+            <p>Pending</p>
+        </div>
+    </div>
+
+    <div class="panel">
+        <h2>Recent Reservations</h2>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Guest Name</th>
+                        <th>Room</th>
+                        <th>Check-in</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="recentTable"></tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<!-- HOME -->
+<section id="home" class="page hidden">
+    <div class="hero">
+        <div class="hero-text">
+            <h1>Welcome to Shina's Mountain Resort</h1>
+            <p>Discover nature, enjoy the fresh air, and experience a peaceful and relaxing stay in Antique, Philippines.</p>
+            <button onclick="showPage('reservation')">Book a Room</button>
+        </div>
+    </div>
+
+    <div class="panel">
+        <h2>Escape to Nature</h2>
+        <p>
+            Shina's Mountain Resort is a nature and garden-inspired
+            destination where families, friends, and visitors can
+            relax and enjoy beautiful natural surroundings.
+            Experience comfort, peaceful gardens, and memorable moments.
+        </p>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="page hidden">
+    <h1>About Our Resort</h1>
+
+    <div class="panel">
+        <h2>🌿 Shina's Mountain Resort</h2>
+        <p>
+            Located in Antique, Philippines, Shina's Mountain Resort
+            is designed for guests who love nature, comfort, and
+            relaxation. Our resort offers a peaceful atmosphere
+            surrounded by beautiful gardens and natural scenery.
+        </p>
+
+        <h3>Our Mission</h3>
+        <p>To provide comfortable accommodation and a relaxing experience for every guest.</p>
+
+        <h3>Our Vision</h3>
+        <p>To become a welcoming nature destination in Antique, Philippines.</p>
+
+        <h3>Our Values</h3>
+        <p>Hospitality, cleanliness, comfort, respect for nature, and quality service.</p>
+    </div>
+</section>
+
+<!-- ROOMS -->
+<section id="rooms" class="page hidden">
+    <h1>Rooms and Accommodation</h1>
+    <p class="subtitle">Find the perfect accommodation for your stay.</p>
+
+    <div class="room-grid">
+
+        <div class="room-card">
+            <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=900" alt="Standard room">
+            <div class="room-details">
+                <h3>Standard Room</h3>
+                <p>Comfortable accommodation for solo guests or couples.</p>
+                <h3>₱1,500 / night</h3>
+                <button onclick="bookRoom('Standard Room')">Reserve Now</button>
+            </div>
+        </div>
+
+        <div class="room-card">
+            <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=900" alt="Deluxe room">
+            <div class="room-details">
+                <h3>Deluxe Room</h3>
+                <p>Spacious and relaxing room with comfortable amenities.</p>
+                <h3>₱2,500 / night</h3>
+                <button onclick="bookRoom('Deluxe Room')">Reserve Now</button>
+            </div>
+        </div>
+
+        <div class="room-card">
+            <img src="https://images.unsplash.com/photo-1613977257363-707ba9348227?w=900" alt="Family cottage">
+            <div class="room-details">
+                <h3>Family Cottage</h3>
+                <p>A relaxing accommodation for families and groups.</p>
+                <h3>₱4,000 / night</h3>
+                <button onclick="bookRoom('Family Cottage')">Reserve Now</button>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- RESERVATION -->
+<section id="reservation" class="page hidden">
+    <h1>Room Reservation</h1>
+    <p class="subtitle">Enter guest information to create a reservation.</p>
+
+    <div class="panel form-panel">
+        <form id="reservationForm">
+
+            <label>Guest Full Name</label>
+            <input id="guestName" type="text" required placeholder="Full name">
+
+            <label>Contact Number</label>
+            <input id="guestContact" type="tel" required placeholder="Contact number">
+
+            <label>Email Address</label>
+            <input id="guestEmail" type="email" placeholder="Email address">
+
+            <label>Room Type</label>
+            <select id="roomType" required>
+                <option value="">Select room</option>
+                <option value="Standard Room">Standard Room - ₱1,500</option>
+                <option value="Deluxe Room">Deluxe Room - ₱2,500</option>
+                <option value="Family Cottage">Family Cottage - ₱4,000</option>
+            </select>
+
+            <label>Number of Guests</label>
+            <input id="guestCount" type="number" min="1" value="1" required>
+
+            <label>Check-in Date</label>
+            <input id="checkInDate" type="date" required>
+
+            <label>Check-out Date</label>
+            <input id="checkOutDate" type="date" required>
+
+            <label>Special Request</label>
+            <textarea id="specialRequest" placeholder="Optional request"></textarea>
+
+            <button type="submit" class="main-btn">Save Reservation</button>
+        </form>
+    </div>
+</section>
+
+<!-- GUEST RECORDS -->
+<section id="records" class="page hidden">
+    <h1>Guest Records</h1>
+    <p class="subtitle">Manage all guest reservations, check-ins, and check-outs.</p>
+
+    <div class="panel">
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Guest</th>
+                        <th>Contact</th>
+                        <th>Room</th>
+                        <th>Check-in</th>
+                        <th>Check-out</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="recordsTable"></tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<!-- DELETED RECORDS -->
+<section id="trash" class="page hidden">
+    <h1>Deleted Records</h1>
+    <p class="subtitle">Restore deleted reservations or permanently delete them.</p>
+
+    <div class="panel">
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Guest Name</th>
+                        <th>Room</th>
+                        <th>Previous Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="trashTable"></tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<!-- OWNER INFORMATION -->
+<section id="owner" class="page hidden">
+    <h1>Owner Information</h1>
+    <p class="subtitle">Meet the owner of Shina's Mountain Resort.</p>
+
+    <div class="panel owner-card">
+
+        <div class="owner-photo">
+    <div class="owner-photo">
+    <img id="ownerImage" src="owner.png" alt="Owner Profile">
+    </div>
+    <div id="ownerPlaceholder">👤</div>
+        </div>
+
+        <h2 id="ownerNameDisplay">Shina Sican</h2>
+        <p>Owner of Shina's Mountain Resort</p>
+
+        <hr>
+
+        <div class="owner-details">
+            <p><strong>Owner Name:</strong> <span id="Owner Name">Shina N. Sican</span></p>
+            <p><strong>Resort:</strong> Shina's Mountain Resort</p>
+            <p><strong>Location:</strong> Antique, Philippines</p>
+            <p><strong>Business:</strong> Nature and Garden Resort</p>
+        </div>
+
+        <div class="owner-edit">
+            <h3>Update Owner Profile</h3>
+
+            <label>Owner Name</label>
+            <input id="newOwnerName" type="text" placeholder="Enter owner name">
+
+            <label>Owner Profile Picture</label>
+            <input id="ownerImageInput" type="file" accept="image/*">
+
+            <button onclick="saveOwnerProfile()">Save Owner Profile</button>
+        </div>
+    </div>
+</section>
+
+<!-- INQUIRY -->
+<section id="inquiry" class="page hidden">
+    <h1>Send Inquiry</h1>
+    <p class="subtitle">Save questions and messages from guests.</p>
+
+    <div class="panel form-panel">
+        <form id="inquiryForm">
+
+            <label>Full Name</label>
+            <input id="inquiryName" type="text" required>
+
+            <label>Email Address</label>
+            <input id="inquiryEmail" type="email" required>
+
+            <label>Subject</label>
+            <input id="inquirySubject" type="text" required>
+
+            <label>Message</label>
+            <textarea id="inquiryMessage" required></textarea>
+
+            <button type="submit" class="main-btn">Send Inquiry</button>
+        </form>
+    </div>
+
+    <div class="panel">
+        <h2>Received Inquiries</h2>
+        <div id="inquiryList"></div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="page hidden">
+    <h1>Contact Us</h1>
+
+    <div class="panel contact-card">
+        <h2>🌿 Shina's Mountain Resort</h2>
+        <p>📍 Antique, Philippines</p>
+        <p>👤 Owner: <span id="contactOwner">Owner Name</span></p>
+        <p>📞 Phone: 09754381561</p>
+        <p>✉️ Email: shinasican@gmail.com</p>
+        <p>🌳 Nature and Garden Resort</p>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 Shina's Mountain Resort</p>
+    <p>Antique, Philippines | Nature • Relaxation • Comfort</p>
+</footer>
+
+</main>
+</div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
